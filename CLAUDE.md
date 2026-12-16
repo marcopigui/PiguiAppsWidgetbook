@@ -376,4 +376,12 @@ Diferencia con Rewards: en web, el video reproduciéndose no pasa por el filtro 
 
 Pendiente: la barra de estado (`AnnotatedRegion`) no está en el componente, igual que en la Etapa 2. El texto "Business App" es la corrección del texto que escribiste como "Bussines App".
 
-Trabajo actualmente autorizado: ninguno. Se está planeando la publicación de la biblioteca (web y consumo desde las apps); no implementar sin aprobación.
+Decisiones aprobadas para la publicación:
+
+- Estructura: `lib/` es la biblioteca y expone un único punto de entrada, `lib/pigui_apps_widgetbook.dart`. Widgetbook vive en `widgetbook/`, con su propio `pubspec.yaml`, y depende de la biblioteca por ruta. La biblioteca no depende de Widgetbook.
+- Assets: la biblioteca solo incluye las fuentes Poppins. Las ilustraciones y los videos de preview están en `widgetbook/assets/`.
+- Distribución: dependencia git con etiquetas (`v0.1.0`). Repositorio en la organización `Pigui-AI`, privado. Guía para las apps en `docs/MIGRATION.md`.
+- Web: Widgetbook se publica en Firebase Hosting, en un proyecto nuevo y exclusivo. La URL es pública pero solo la conoce el equipo.
+- Orden de migración: Business primero. Rewards y Scan solo con autorización explícita para cada cambio.
+
+Trabajo actualmente autorizado: despliegue de Widgetbook en Firebase Hosting y creación del repositorio remoto. Pendiente de acción del usuario: permiso para crear repositorios en `Pigui-AI` y reautenticación de Firebase.
