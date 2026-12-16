@@ -12,7 +12,7 @@ En el `pubspec.yaml` de la app, fija una versión con su etiqueta:
 dependencies:
   pigui_apps_widgetbook:
     git:
-      url: https://github.com/Pigui-AI/PiguiAppsWidgetbook.git
+      url: https://github.com/marcopigui/PiguiAppsWidgetbook.git
       ref: v0.1.0
 ```
 
