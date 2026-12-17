@@ -24,7 +24,7 @@ class PiguiAuthActions extends StatelessWidget {
     return Row(
       children: [
         _BackButton(onPressed: onBack!, label: backLabel),
-        const SizedBox(width: 12),
+        SizedBox(width: PiguiTheme.of(context).metrics.scale(12)),
         Expanded(child: primary),
       ],
     );
@@ -41,8 +41,7 @@ class _BackButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = PiguiTheme.of(context);
     final colors = theme.colors;
-    final brand = theme.brand;
-    final radius = BorderRadius.circular(brand.fieldRadius);
+    final radius = BorderRadius.circular(theme.fieldRadius);
 
     return Semantics(
       button: true,
@@ -50,8 +49,8 @@ class _BackButton extends StatelessWidget {
       excludeSemantics: true,
       child: ConstrainedBox(
         constraints: BoxConstraints(
-          minWidth: 88,
-          minHeight: brand.controlHeight,
+          minWidth: theme.metrics.scale(88),
+          minHeight: theme.controlHeight,
         ),
         child: Material(
           color: colors.background,
@@ -65,19 +64,19 @@ class _BackButton extends StatelessWidget {
             highlightColor: colors.action.withValues(alpha: 0.16),
             splashColor: colors.action.withValues(alpha: 0.07),
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 10),
+              padding: EdgeInsets.symmetric(horizontal: theme.metrics.scale(10)),
               child: SizedBox(
-                height: brand.controlHeight,
+                height: theme.controlHeight,
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Icon(
                       Icons.arrow_back_rounded,
-                      size: 16,
+                      size: theme.metrics.scale(16),
                       color: colors.secondaryText,
                     ),
-                    const SizedBox(width: 6),
+                    SizedBox(width: theme.metrics.scale(6)),
                     Text(
                       label,
                       style: theme.typography.caption.copyWith(

@@ -162,7 +162,7 @@ class _PiguiLabeledTextFieldState extends State<PiguiLabeledTextField> {
     final theme = PiguiTheme.of(context);
     final typography = theme.typography;
     final colors = theme.colors;
-    final radius = BorderRadius.circular(theme.brand.fieldRadius);
+    final radius = BorderRadius.circular(theme.fieldRadius);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -180,13 +180,13 @@ class _PiguiLabeledTextFieldState extends State<PiguiLabeledTextField> {
             if (widget.labelTrailing != null) widget.labelTrailing!,
           ],
         ),
-        const SizedBox(height: 6),
+        SizedBox(height: theme.metrics.scale(6)),
         AnimatedContainer(
           duration: const Duration(milliseconds: 160),
-          constraints: BoxConstraints(minHeight: theme.brand.controlHeight),
+          constraints: BoxConstraints(minHeight: theme.controlHeight),
           padding: EdgeInsets.only(
-            left: widget.leading == null ? 13 : 4,
-            right: widget.trailing == null ? 13 : 2,
+            left: widget.leading == null ? theme.metrics.scale(13) : theme.metrics.scale(4),
+            right: widget.trailing == null ? theme.metrics.scale(13) : theme.metrics.scale(2),
           ),
           alignment: Alignment.center,
           decoration: BoxDecoration(
@@ -215,7 +215,7 @@ class _PiguiLabeledTextFieldState extends State<PiguiLabeledTextField> {
                   decoration: InputDecoration(
                     isDense: true,
                     border: InputBorder.none,
-                    contentPadding: const EdgeInsets.symmetric(vertical: 12),
+                    contentPadding: EdgeInsets.symmetric(vertical: theme.metrics.scale(12)),
                     hintText: widget.hint,
                     hintStyle: typography.hint,
                   ),
@@ -227,13 +227,13 @@ class _PiguiLabeledTextFieldState extends State<PiguiLabeledTextField> {
         ),
         if (_hasError || widget.helperText != null)
           Padding(
-            padding: const EdgeInsets.only(top: 6),
+            padding: EdgeInsets.only(top: theme.metrics.scale(6)),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 if (_hasError) ...[
-                  Icon(Icons.error_outline, size: 16, color: colors.errorText),
-                  const SizedBox(width: 4),
+                  Icon(Icons.error_outline, size: theme.metrics.scale(16), color: colors.errorText),
+                  SizedBox(width: theme.metrics.scale(4)),
                 ],
                 Expanded(
                   child: Text(

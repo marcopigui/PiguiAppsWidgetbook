@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../theme/pigui_scaled_metrics.dart';
+
 /// Spacing and title size for the available height, in four steps, as in
-/// Rewards' `EntryFlowMetrics`. Values are logical pixels.
+/// Rewards' `EntryFlowMetrics`.
 ///
+/// Every value is already density-scaled (see [PiguiScaledMetrics]), as in
+/// Rewards, and the steps are chosen from the height left after the keyboard.
 /// Used by the entry screens (permissions, login, registration) so they share
 /// one rhythm.
 @immutable
@@ -14,6 +18,7 @@ class PiguiEntryMetrics {
     required this.mascot,
     required this.heroGap,
     required this.titleSize,
+    required this.formWidth,
   });
 
   /// Side margin of the composition.
@@ -31,51 +36,61 @@ class PiguiEntryMetrics {
   /// Between the illustration and the title.
   final double heroGap;
 
-  /// Title size.
+  /// Title font size, already scaled.
   final double titleSize;
+
+  /// Maximum width of the form column (Rewards' `--flow-width`, 380).
+  final double formWidth;
 
   /// Measured from the height left after the keyboard.
   static PiguiEntryMetrics of(BuildContext context) {
+    final s = PiguiScaledMetrics.of(context);
     final height =
         MediaQuery.sizeOf(context).height -
         MediaQuery.viewInsetsOf(context).bottom;
+    final formWidth = s.scale(380);
+
     if (height <= 500) {
-      return const PiguiEntryMetrics._(
-        padding: 12,
-        sectionGap: 16,
-        fieldGap: 8,
-        mascot: 64,
-        heroGap: 6,
-        titleSize: 22,
+      return PiguiEntryMetrics._(
+        padding: s.scale(12),
+        sectionGap: s.scale(16),
+        fieldGap: s.scale(8),
+        mascot: s.scale(64),
+        heroGap: s.scale(6),
+        titleSize: s.scaledFontSize(22),
+        formWidth: formWidth,
       );
     }
     if (height <= 600) {
-      return const PiguiEntryMetrics._(
-        padding: 16,
-        sectionGap: 20,
-        fieldGap: 10,
-        mascot: 88,
-        heroGap: 8,
-        titleSize: 24,
+      return PiguiEntryMetrics._(
+        padding: s.scale(16),
+        sectionGap: s.scale(20),
+        fieldGap: s.scale(10),
+        mascot: s.scale(88),
+        heroGap: s.scale(8),
+        titleSize: s.scaledFontSize(24),
+        formWidth: formWidth,
       );
     }
     if (height <= 700) {
-      return const PiguiEntryMetrics._(
-        padding: 20,
-        sectionGap: 24,
-        fieldGap: 12,
-        mascot: 104,
-        heroGap: 10,
-        titleSize: 25,
+      return PiguiEntryMetrics._(
+        padding: s.scale(20),
+        sectionGap: s.scale(24),
+        fieldGap: s.scale(12),
+        mascot: s.scale(104),
+        heroGap: s.scale(10),
+        titleSize: s.scaledFontSize(25),
+        formWidth: formWidth,
       );
     }
-    return const PiguiEntryMetrics._(
-      padding: 24,
-      sectionGap: 28,
-      fieldGap: 16,
-      mascot: 128,
-      heroGap: 12,
-      titleSize: 27,
+    return PiguiEntryMetrics._(
+      padding: s.scale(24),
+      sectionGap: s.scale(28),
+      fieldGap: s.scale(16),
+      mascot: s.scale(128),
+      heroGap: s.scale(12),
+      titleSize: s.scaledFontSize(27),
+      formWidth: formWidth,
     );
   }
 }

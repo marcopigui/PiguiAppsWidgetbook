@@ -1,37 +1,68 @@
 import 'package:flutter/material.dart';
 
 import 'pigui_brand.dart';
+import 'pigui_scaled_metrics.dart';
 import 'pigui_typography.dart';
+
+/// Smallest size a touch target may have (Rewards' `Touch.min`). Control
+/// heights never go below it, whatever the density.
+const double kPiguiTouchMin = 48;
 
 /// Theme extension that carries the active brand into the widget tree.
 ///
 /// Components read it with [PiguiTheme.of]. Nothing in the design system
 /// imports a specific brand: the brand is passed in by the app or Widgetbook.
+///
+/// [PiguiTheme.of] returns the theme already resolved for the current view:
+/// its [typography] and shape values are scaled by the device density, as in
+/// Rewards. The extension stored in `ThemeData` is unscaled.
 @immutable
 class PiguiTheme extends ThemeExtension<PiguiTheme> {
-  PiguiTheme({required this.brand})
+  PiguiTheme({required this.brand, this.metrics = PiguiScaledMetrics.unscaled})
     : typography = PiguiTypography(
         colors: brand.colors,
         fontFamily: brand.fontFamily,
+        metrics: metrics,
       );
 
   final PiguiBrand brand;
+
+  /// Density factor used for [typography] and the shape getters below.
+  final PiguiScaledMetrics metrics;
+
   final PiguiTypography typography;
 
   PiguiColors get colors => brand.colors;
 
+  /// Radius of buttons, scaled as Rewards' `AuthTones.buttonRadius`.
+  double get buttonRadius => metrics.scale(brand.buttonRadius);
+
+  /// Radius of fields and boxes, scaled as Rewards' `AuthTones.fieldRadius`.
+  double get fieldRadius => metrics.scale(brand.fieldRadius);
+
+  /// Height of fields and buttons. Scaled, but never below the touch minimum,
+  /// as Rewards' `AuthTones.controlHeight`.
+  double get controlHeight => metrics
+      .scale(brand.controlHeight)
+      .clamp(kPiguiTouchMin, double.infinity)
+      .toDouble();
+
+  /// Returns this theme resolved for the current view's density.
   static PiguiTheme of(BuildContext context) {
-    final theme = Theme.of(context).extension<PiguiTheme>();
+    final base = Theme.of(context).extension<PiguiTheme>();
     assert(
-      theme != null,
+      base != null,
       'No PiguiTheme found. Build the ThemeData with buildPiguiTheme().',
     );
-    return theme!;
+    return PiguiTheme(
+      brand: base!.brand,
+      metrics: PiguiScaledMetrics.of(context),
+    );
   }
 
   @override
   PiguiTheme copyWith({PiguiBrand? brand}) =>
-      PiguiTheme(brand: brand ?? this.brand);
+      PiguiTheme(brand: brand ?? this.brand, metrics: metrics);
 
   @override
   PiguiTheme lerp(ThemeExtension<PiguiTheme>? other, double t) {

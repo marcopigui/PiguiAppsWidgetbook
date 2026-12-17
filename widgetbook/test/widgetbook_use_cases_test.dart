@@ -19,8 +19,12 @@ void main() {
       testWidgets('${useCase.name} renders under ${brand.displayName}', (
         tester,
       ) async {
-        tester.view.physicalSize = const Size(390, 844);
-        tester.view.devicePixelRatio = 1;
+        // Logical size 390 x 844 at density 2.6. That is the reference density,
+        // where Rewards' scale factor is 1.0. Test cases run as Android, so a
+        // DPR of 1 would give a factor of 0.38 (values 2.6x larger), which is
+        // not a real device. On web the factor is always 1.0.
+        tester.view.devicePixelRatio = 2.6;
+        tester.view.physicalSize = const Size(390 * 2.6, 844 * 2.6);
         addTearDown(tester.view.reset);
 
         await tester.pumpWidget(

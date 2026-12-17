@@ -122,7 +122,7 @@ class _TypingCursorState extends State<_TypingCursor>
         opacity: _blink.value < 0.5 ? 1 : 0,
         child: Container(
           width: 2,
-          height: 26 * 0.85,
+          height: PiguiTheme.of(context).metrics.scaledFontSize(26) * 0.85,
           margin: const EdgeInsets.only(left: 5),
           decoration: BoxDecoration(
             color: color,

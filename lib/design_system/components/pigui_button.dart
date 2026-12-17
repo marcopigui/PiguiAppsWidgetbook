@@ -81,7 +81,7 @@ class PiguiButton extends StatelessWidget {
 
     final content = loading
         ? SizedBox.square(
-            dimension: 20,
+            dimension: theme.metrics.scale(20),
             child: CircularProgressIndicator(
               strokeWidth: 2.2,
               valueColor: AlwaysStoppedAnimation(ink),
@@ -91,8 +91,8 @@ class PiguiButton extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               if (icon != null) ...[
-                Icon(icon, size: 18, color: ink),
-                const SizedBox(width: 8),
+                Icon(icon, size: theme.metrics.scale(18), color: ink),
+                SizedBox(width: theme.metrics.scale(8)),
               ],
               Flexible(
                 child: Text(

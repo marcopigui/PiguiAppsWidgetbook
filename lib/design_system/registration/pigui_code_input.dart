@@ -37,8 +37,9 @@ class PiguiCodeInput extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const gap = 12.0;
-    const boxWidth = 58.0;
+    final theme = PiguiTheme.of(context);
+    final gap = theme.metrics.scale(12);
+    final boxWidth = theme.metrics.scale(58);
     final maxWidth = length * boxWidth + (length - 1) * gap;
 
     return Center(
@@ -54,7 +55,7 @@ class PiguiCodeInput extends StatelessWidget {
                   child: Row(
                     children: [
                       for (var index = 0; index < length; index++) ...[
-                        if (index > 0) const SizedBox(width: gap),
+                        if (index > 0) SizedBox(width: gap),
                         Expanded(
                           child: _CodeBox(
                             digit: index < digits.length ? digits[index] : null,
@@ -151,11 +152,11 @@ class _CodeBox extends StatelessWidget {
 
     return AnimatedContainer(
       duration: const Duration(milliseconds: 140),
-      height: 62,
+      height: theme.metrics.scale(62),
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color: colors.background,
-        borderRadius: BorderRadius.circular(theme.brand.fieldRadius),
+        borderRadius: BorderRadius.circular(theme.fieldRadius),
         border: Border.all(color: borderColor),
         boxShadow: ring,
       ),
@@ -163,7 +164,7 @@ class _CodeBox extends StatelessWidget {
           ? Text(
               digit!,
               style: TextStyle(
-                fontSize: 24,
+                fontSize: theme.metrics.scaledFontSize(24),
                 fontWeight: FontWeight.w500,
                 color: hasError ? colors.errorText : colors.ink,
               ),
@@ -171,7 +172,11 @@ class _CodeBox extends StatelessWidget {
           // A bar instead of a blinking cursor: the real field is hidden, so
           // the active box marks itself.
           : active
-          ? Container(width: 2, height: 24, color: colors.action)
+          ? Container(
+            width: theme.metrics.scale(2),
+            height: theme.metrics.scale(24),
+            color: colors.action,
+          )
           : const SizedBox.shrink(),
     );
   }

@@ -13,7 +13,7 @@ dependencies:
   pigui_apps_widgetbook:
     git:
       url: https://github.com/marcopigui/PiguiAppsWidgetbook.git
-      ref: v0.1.0
+      ref: v0.2.0
 ```
 
 Después ejecuta `flutter pub get`. La biblioteca trae sus propias fuentes (Poppins) y `video_player`; no hace falta declararlas en la app.
@@ -108,3 +108,21 @@ Si una pantalla necesita algo que la biblioteca no ofrece:
 1. No lo implementes en la app con colores fijos.
 2. Abre una propuesta en este repositorio, con la etapa correspondiente y su aprobación.
 3. Publica una etiqueta nueva y actualiza el `ref` de la app.
+
+## 9. Versión 0.2.0: escalado por densidad
+
+La 0.2.0 hace que la biblioteca escale igual que Pigui Rewards. Para la app no hay cambios de código: la API pública es la misma.
+
+Qué cambia visualmente:
+
+- En móviles con densidad alta (por ejemplo, Android de 3.0 o más), los textos, espacios, radios y alturas de las pantallas de entrada quedan más pequeños que en 0.1.0. Ahora coinciden con Rewards.
+- En iOS con densidad distinta de 2.6 hay cambios de tamaño; las fuentes escalan de forma distinta a las dimensiones, como en Rewards.
+- En web y con densidad 2.6 no cambia nada.
+- El tamaño de texto de accesibilidad del sistema se sigue aplicando, una sola vez.
+
+Qué debe revisar la app al actualizar:
+
+1. Cambia `ref` a `v0.2.0` y ejecuta `flutter pub get`.
+2. Si la app lee valores de la marca directamente (por ejemplo `brand.controlHeight` o `brand.fieldRadius`) para dibujar algo propio, usa `PiguiTheme.of(context).controlHeight`, `.buttonRadius` o `.fieldRadius`. Así el valor queda escalado como en la biblioteca.
+3. Compara la pantalla con Rewards en el mismo dispositivo. Si la diferencia persiste, revisa primero si la pantalla tiene tamaños escritos a mano fuera de la biblioteca.
+

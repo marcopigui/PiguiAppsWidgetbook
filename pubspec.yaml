@@ -1,7 +1,7 @@
 name: pigui_apps_widgetbook
 description: "Pigui shared design system: components, themes and screens for Pigui Rewards, Business and Scan."
 publish_to: 'none'
-version: 0.1.0
+version: 0.2.0
 
 environment:
   sdk: ^3.13.1

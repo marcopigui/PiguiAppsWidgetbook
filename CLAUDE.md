@@ -380,8 +380,16 @@ Decisiones aprobadas para la publicación:
 
 - Estructura: `lib/` es la biblioteca y expone un único punto de entrada, `lib/pigui_apps_widgetbook.dart`. Widgetbook vive en `widgetbook/`, con su propio `pubspec.yaml`, y depende de la biblioteca por ruta. La biblioteca no depende de Widgetbook.
 - Assets: la biblioteca solo incluye las fuentes Poppins. Las ilustraciones y los videos de preview están en `widgetbook/assets/`.
-- Distribución: dependencia git con etiquetas (`v0.1.0`). Repositorio en la organización `Pigui-AI`, privado. Guía para las apps en `docs/MIGRATION.md`.
+- Distribución: dependencia git con etiquetas (`v0.2.0`). Repositorio en la organización `Pigui-AI`, privado. Guía para las apps en `docs/MIGRATION.md`.
 - Web: Widgetbook se publica en Firebase Hosting, en un proyecto nuevo y exclusivo. La URL es pública pero solo la conoce el equipo.
 - Orden de migración: Business primero. Rewards y Scan solo con autorización explícita para cada cambio.
+
+Decisiones aprobadas para el escalado (0.2.0):
+
+- Escalado por densidad igual que Rewards: `factor = devicePixelRatio / 2.6` en Android e iOS, y `1.0` en web. Dimensiones con `value / factor` (iOS: `value / sqrt(factor)`); fuentes con `size / min(factor, 1.4)` en todas las plataformas. Fórmula en `lib/design_system/theme/pigui_scaled_metrics.dart`.
+- Un único sistema de métricas para las tres marcas. Las apps no lo configuran: `PiguiTheme.of(context)` lo resuelve.
+- `TextScaler` lo aplica Flutter una sola vez; la biblioteca no lo lee ni lo multiplica.
+- Mínimo táctil de 48 en alturas de control, como Rewards.
+- Tamaños fijos sin equivalente escalado en Rewards (splash, título de error de permisos, enlaces de registro) se conservan hasta revisar si son decisiones de diseño.
 
 Trabajo actualmente autorizado: despliegue de Widgetbook en Firebase Hosting y creación del repositorio remoto. Pendiente de acción del usuario: permiso para crear repositorios en `Pigui-AI` y reautenticación de Firebase.

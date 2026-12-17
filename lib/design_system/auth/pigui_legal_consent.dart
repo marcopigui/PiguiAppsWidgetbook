@@ -170,7 +170,7 @@ class _PiguiLegalConsentState extends State<PiguiLegalConsent> {
                             ),
                     ),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(5),
+                      borderRadius: BorderRadius.circular(theme.metrics.scale(5)),
                     ),
                   ),
                 ),

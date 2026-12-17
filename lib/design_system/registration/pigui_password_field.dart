@@ -117,7 +117,7 @@ class PiguiPasswordField extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _RequirementsPanel(title: requirementsTitle ?? '', items: requirements),
-        const SizedBox(height: 8),
+        SizedBox(height: theme.metrics.scale(8)),
         field,
       ],
     );
@@ -141,10 +141,10 @@ class _RequirementsPanel extends StatelessWidget {
       liveRegion: true,
       child: ExcludeSemantics(
         child: Container(
-          padding: const EdgeInsets.all(12),
+          padding: EdgeInsets.all(theme.metrics.scale(12)),
           decoration: BoxDecoration(
             color: colors.background,
-            borderRadius: BorderRadius.circular(theme.brand.fieldRadius),
+            borderRadius: BorderRadius.circular(theme.fieldRadius),
             border: Border.all(color: const Color(0xFFE4E8EF)),
             boxShadow: const [
               BoxShadow(
@@ -164,13 +164,14 @@ class _RequirementsPanel extends StatelessWidget {
                   color: colors.ink,
                 ),
               ),
-              const SizedBox(height: 9),
+              SizedBox(height: theme.metrics.scale(9)),
               LayoutBuilder(
                 builder: (context, constraints) {
-                  final half = (constraints.maxWidth - 10) / 2;
+                  final half =
+                      (constraints.maxWidth - theme.metrics.scale(10)) / 2;
                   return Wrap(
-                    spacing: 10,
-                    runSpacing: 9,
+                    spacing: theme.metrics.scale(10),
+                    runSpacing: theme.metrics.scale(9),
                     children: [
                       for (final item in items)
                         SizedBox(
@@ -207,8 +208,8 @@ class _RequirementItem extends StatelessWidget {
       children: [
         AnimatedContainer(
           duration: const Duration(milliseconds: 160),
-          width: 16,
-          height: 16,
+          width: theme.metrics.scale(16),
+          height: theme.metrics.scale(16),
           decoration: BoxDecoration(
             color: met ? const Color(0xFFE8F5EE) : Colors.transparent,
             borderRadius: BorderRadius.circular(4),
@@ -217,10 +218,14 @@ class _RequirementItem extends StatelessWidget {
             ),
           ),
           child: met
-              ? Icon(Icons.check_rounded, size: 12, color: colors.valid)
+              ? Icon(
+                  Icons.check_rounded,
+                  size: theme.metrics.scale(12),
+                  color: colors.valid,
+                )
               : null,
         ),
-        const SizedBox(width: 6),
+        SizedBox(width: theme.metrics.scale(6)),
         Expanded(
           child: Text(
             label,

@@ -102,7 +102,7 @@ class _CountryButton extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(flag, style: const TextStyle(fontSize: 18)),
+                Text(flag, style: TextStyle(fontSize: theme.metrics.scaledFontSize(18))),
                 const SizedBox(width: 4),
                 Text('+$code', style: theme.typography.input),
                 Icon(

@@ -91,7 +91,7 @@ class PiguiPermissionsScreen extends StatelessWidget {
     if (checkError) {
       return Center(
         child: Padding(
-          padding: const EdgeInsets.all(24),
+          padding: EdgeInsets.all(theme.metrics.scale(24)),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -100,13 +100,13 @@ class PiguiPermissionsScreen extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: typography.title.copyWith(fontSize: 22),
               ),
-              const SizedBox(height: 8),
+              SizedBox(height: theme.metrics.scale(8)),
               Text(
                 labels.checkErrorMessage,
                 textAlign: TextAlign.center,
                 style: typography.subtitle,
               ),
-              const SizedBox(height: 24),
+              SizedBox(height: theme.metrics.scale(24)),
               if (onRetry != null)
                 PiguiButton(
                   label: labels.retry,
@@ -125,13 +125,13 @@ class PiguiPermissionsScreen extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           SizedBox.square(
-            dimension: 28,
+            dimension: theme.metrics.scale(28),
             child: CircularProgressIndicator(
               strokeWidth: 2.4,
               color: theme.colors.action,
             ),
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: theme.metrics.scale(12)),
           Text(labels.checking, style: typography.subtitle),
         ],
       ),
@@ -143,6 +143,7 @@ class PiguiPermissionsScreen extends StatelessWidget {
   Widget _buildRows(BuildContext context) {
     final metrics = PiguiEntryMetrics.of(context);
     final short = MediaQuery.sizeOf(context).height <= 600;
+    final s = PiguiTheme.of(context).metrics;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -154,11 +155,11 @@ class PiguiPermissionsScreen extends StatelessWidget {
         ),
         SizedBox(height: metrics.sectionGap),
         for (final (index, item) in items.indexed) ...[
-          if (index > 0) SizedBox(height: short ? 8 : 10),
+          if (index > 0) SizedBox(height: short ? s.scale(8) : s.scale(10)),
           _PermissionTile(
             item: item,
             labels: labels,
-            rowPadding: short ? 8 : 15,
+            rowPadding: short ? s.scale(8) : s.scale(15),
             onTap: busy || !item.isRequestable ? null : () => onRequest(item),
           ),
         ],
@@ -189,12 +190,15 @@ class _PermissionTile extends StatelessWidget {
     final theme = PiguiTheme.of(context);
     final colors = theme.colors;
     final typography = theme.typography;
-    final radius = BorderRadius.circular(16);
+    final radius = BorderRadius.circular(theme.metrics.scale(16));
     final status = _statusOf(colors);
 
     final content = Container(
-      constraints: const BoxConstraints(minHeight: 69),
-      padding: EdgeInsets.symmetric(horizontal: 12, vertical: rowPadding),
+      constraints: BoxConstraints(minHeight: theme.metrics.scale(69)),
+      padding: EdgeInsets.symmetric(
+        horizontal: theme.metrics.scale(12),
+        vertical: rowPadding,
+      ),
       decoration: BoxDecoration(
         border: Border.all(color: colors.softBorder),
         borderRadius: radius,
@@ -202,21 +206,21 @@ class _PermissionTile extends StatelessWidget {
       child: Row(
         children: [
           Container(
-            width: 34,
-            height: 34,
+            width: theme.metrics.scale(34),
+            height: theme.metrics.scale(34),
             decoration: BoxDecoration(
               color: colors.track,
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(theme.metrics.scale(10)),
             ),
             child: Icon(
               item.icon,
-              size: 18,
+              size: theme.metrics.scale(18),
               color: item.state == PiguiPermissionState.unavailable
                   ? colors.disabled
                   : colors.icon,
             ),
           ),
-          const SizedBox(width: 11),
+          SizedBox(width: theme.metrics.scale(11)),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -224,12 +228,12 @@ class _PermissionTile extends StatelessWidget {
                 Text(
                   item.name,
                   style: typography.body.copyWith(
-                    fontSize: 15,
+                    fontSize: theme.metrics.scaledFontSize(15),
                     fontWeight: FontWeight.w600,
                     color: colors.ink,
                   ),
                 ),
-                const SizedBox(height: 3),
+                SizedBox(height: theme.metrics.scale(3)),
                 Text(
                   item.description,
                   style: typography.caption.copyWith(height: 1.5),
@@ -237,7 +241,7 @@ class _PermissionTile extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(width: 8),
+          SizedBox(width: theme.metrics.scale(8)),
           _StatusChip(status: status),
         ],
       ),
@@ -259,7 +263,7 @@ class _PermissionTile extends StatelessWidget {
                 onTap: onTap,
                 borderRadius: radius,
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(minHeight: 48),
+                  constraints: const BoxConstraints(minHeight: kPiguiTouchMin),
                   child: content,
                 ),
               ),
@@ -322,25 +326,30 @@ class _StatusChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final typography = PiguiTheme.of(context).typography;
+    final theme = PiguiTheme.of(context);
+    final typography = theme.typography;
+    final s = theme.metrics;
     return Container(
-      constraints: const BoxConstraints(
-        minWidth: 72,
-        maxWidth: 112,
-        minHeight: 36,
+      constraints: BoxConstraints(
+        minWidth: s.scale(72),
+        maxWidth: s.scale(112),
+        minHeight: s.scale(36),
       ),
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+      padding: EdgeInsets.symmetric(
+        horizontal: s.scale(10),
+        vertical: s.scale(8),
+      ),
       decoration: BoxDecoration(
         color: status.background,
-        borderRadius: BorderRadius.circular(9),
+        borderRadius: BorderRadius.circular(s.scale(9)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           if (status.icon != null) ...[
-            Icon(status.icon, size: 14, color: status.color),
-            const SizedBox(width: 4),
+            Icon(status.icon, size: s.scale(14), color: status.color),
+            SizedBox(width: s.scale(4)),
           ],
           Flexible(
             child: Text(

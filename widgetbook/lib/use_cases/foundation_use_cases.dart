@@ -50,16 +50,16 @@ List<WidgetbookUseCase> typographyUseCases() => [
       final typography = PiguiTheme.of(context).typography;
       return _Page(
         children: [
-          Text('Title, 26 / 600', style: typography.title),
-          Text('Subtitle, 14 / 400', style: typography.subtitle),
-          Text('Body, 15 / 400', style: typography.body),
-          Text('Input, 16 / 400', style: typography.input),
-          Text('Hint, 16 / 400', style: typography.hint),
-          Text('Label, 13 / 500', style: typography.label),
-          Text('Caption, 13 / 400', style: typography.caption),
-          Text('Error, 15 / 500', style: typography.error),
-          Text('Link, 13 / 500', style: typography.link),
-          Text('Button, 15 / 500', style: typography.button),
+          Text('Title, base 26 / 600', style: typography.title),
+          Text('Subtitle, base 14 / 400', style: typography.subtitle),
+          Text('Body, base 15 / 400', style: typography.body),
+          Text('Input, base 16 / 400', style: typography.input),
+          Text('Hint, base 16 / 400', style: typography.hint),
+          Text('Label, base 13 / 500', style: typography.label),
+          Text('Caption, base 13 / 400', style: typography.caption),
+          Text('Error, base 15 / 500', style: typography.error),
+          Text('Link, base 13 / 500', style: typography.link),
+          Text('Button, base 15 / 500', style: typography.button),
         ],
       );
     },

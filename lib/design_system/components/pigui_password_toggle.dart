@@ -40,7 +40,7 @@ class PiguiPasswordToggle extends StatelessWidget {
                 ? Icons.visibility_outlined
                 : Icons.visibility_off_outlined,
             color: colors.mutedText,
-            size: 20,
+            size: PiguiTheme.of(context).metrics.scale(20),
           ),
         ),
       ),
