@@ -104,6 +104,7 @@ class PiguiBrand {
     required this.accent,
     required this.logoColor,
     required this.splashLabel,
+    required this.wordmarkColor,
     required this.colors,
     this.fontFamily = 'packages/pigui_apps_widgetbook/Poppins',
     this.buttonRadius = 14,
@@ -128,6 +129,10 @@ class PiguiBrand {
 
   /// Text under the splash logo, for example "Rewards APP".
   final String splashLabel;
+
+  /// Color of the product name under "pigui" in the side menu. Each product
+  /// sets its own, usually its brand color.
+  final Color wordmarkColor;
 
   final PiguiColors colors;
   final String fontFamily;
