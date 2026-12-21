@@ -13,6 +13,7 @@ const PiguiBrand businessBrand = PiguiBrand(
   accent: Color(0xFF1C2B4C),
   logoColor: Color(0xFF1C2B4C), // DERIVED: validate on screen
   splashLabel: 'Business App',
+  wordmarkColor: Color(0xFF1C2B4C),
   colors: PiguiColors(
     action: Color(0xFF1C2B4C),
     actionPressed: Color(0xFF13203A), // DERIVED

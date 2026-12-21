@@ -12,6 +12,7 @@ dependencies:
   widgetbook: ^3.25.0
   pigui_apps_widgetbook:
     path: ../
+  flutter_svg: ^2.6.0
 
 dev_dependencies:
   flutter_test:
@@ -22,6 +23,7 @@ flutter:
   uses-material-design: true
 
   assets:
+    - assets/brand/
     - assets/illustrations/pigui_login.png
     - assets/illustrations/pigui_permissions.png
     - assets/illustrations/pigui_signup_name.png

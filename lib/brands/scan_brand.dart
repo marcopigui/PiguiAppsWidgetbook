@@ -17,6 +17,7 @@ const PiguiBrand scanBrand = PiguiBrand(
   accent: Color(0xFF3FA7A8),
   logoColor: Color(0xFF3FA7A8), // DERIVED: validate on screen
   splashLabel: 'Scan App',
+  wordmarkColor: Color(0xFF3FA7A8),
   colors: PiguiColors(
     action: Color(0xFF3FA7A8),
     actionPressed: Color(0xFF2F8687), // DERIVED: teal, darker

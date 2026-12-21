@@ -10,6 +10,7 @@ const PiguiBrand rewardsBrand = PiguiBrand(
   accent: Color(0xFFF05A28),
   logoColor: Color(0xFFED6A1A),
   splashLabel: 'Rewards APP',
+  wordmarkColor: Color(0xFFED6A1A),
   colors: PiguiColors(
     action: Color(0xFFED6A1A),
     actionPressed: Color(0xFFBF4C0B),

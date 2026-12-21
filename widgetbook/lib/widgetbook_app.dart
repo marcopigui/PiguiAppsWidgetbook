@@ -6,6 +6,7 @@ import 'package:pigui_apps_widgetbook/pigui_apps_widgetbook.dart';
 import 'use_cases/auth_use_cases.dart';
 import 'use_cases/component_use_cases.dart';
 import 'use_cases/foundation_use_cases.dart';
+import 'use_cases/navigation_use_cases.dart';
 import 'use_cases/permission_use_cases.dart';
 import 'use_cases/registration_use_cases.dart';
 import 'use_cases/splash_use_cases.dart';
@@ -53,6 +54,15 @@ final List<WidgetbookNode> _directories = [
       WidgetbookComponent(
         name: 'Labeled text field',
         useCases: textFieldUseCases(),
+      ),
+    ],
+  ),
+  WidgetbookFolder(
+    name: 'Navigation',
+    children: [
+      WidgetbookComponent(
+        name: 'Main navigation',
+        useCases: navigationUseCases(),
       ),
     ],
   ),
