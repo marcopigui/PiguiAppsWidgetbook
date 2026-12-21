@@ -41,7 +41,9 @@ MaterialApp(
 );
 ```
 
-Los colores, la tipografía, los radios y la etiqueta del splash vienen de la marca. No copies colores a los widgets de la app.
+Los colores, la tipografía, los radios, la etiqueta del splash y el color del nombre de producto en el menú lateral (`wordmarkColor`) vienen de la marca. No copies colores a los widgets de la app.
+
+Cada marca define `wordmarkColor`. Hoy: Rewards `#ED6A1A`, Business `#1C2B4C` y Scan `#3FA7A8`.
 
 Los colores de Business y Scan son derivados y están marcados como tales en `lib/brands/`. Revísalos en pantalla antes de publicarlos en la app.
 
@@ -54,6 +56,7 @@ Los colores de Business y Scan son derivados y están marcados como tales en `li
 | Login | Campos, botón, enlaces opcionales, bloque legal | Validación, llamada al backend, navegación |
 | Registro | Página de paso, progreso, teléfono, contraseña, código | Número de pasos, paso actual, reglas de contraseña, selector de país, verificación de seguridad de Business |
 | Splash | Entrada, logo, etiqueta, tiempos | Videos e imagen de su marca, a dónde ir cuando llega `onFinished`, arranque de servicios |
+| Navegación | Barra inferior en móvil, menú lateral en web, encabezado de marca, saludo | Destinos y sus iconos, pestaña activa, contadores, bloqueo de destinos (invitado), contenido de cada pestaña, perfil |
 
 Regla general: si algo es backend, estado, validación o navegación, se queda en la app.
 
@@ -125,4 +128,63 @@ Qué debe revisar la app al actualizar:
 1. Cambia `ref` a `v0.2.0` y ejecuta `flutter pub get`.
 2. Si la app lee valores de la marca directamente (por ejemplo `brand.controlHeight` o `brand.fieldRadius`) para dibujar algo propio, usa `PiguiTheme.of(context).controlHeight`, `.buttonRadius` o `.fieldRadius`. Así el valor queda escalado como en la biblioteca.
 3. Compara la pantalla con Rewards en el mismo dispositivo. Si la diferencia persiste, revisa primero si la pantalla tiene tamaños escritos a mano fuera de la biblioteca.
+
+## 10. Navegación principal
+
+Disponible desde la próxima etiqueta. Es el menú de Rewards: barra inferior en móvil y menú lateral en web, con el mismo componente para las tres apps.
+
+### Uso mínimo
+
+```dart
+PiguiNavigationShell(
+  destinations: [
+    PiguiNavDestination(
+      label: 'Home',
+      iconBuilder: (color, size) => Icon(Icons.home_rounded, color: color, size: size),
+    ),
+    PiguiNavDestination(
+      label: 'Map',
+      iconBuilder: (color, size) => Icon(Icons.map, color: color, size: size),
+      elevated: true, // botón central elevado (solo barra inferior)
+    ),
+    PiguiNavDestination(
+      label: 'Favorites',
+      iconBuilder: (color, size) => Icon(Icons.favorite, color: color, size: size),
+      locked: isGuest, // la biblioteca solo lo muestra; la app decide qué pasa al tocarlo
+      lockedHint: 'Sign in required',
+    ),
+  ],
+  selectedIndex: _index, // null cuando la pantalla no es una pestaña
+  onSelected: (index) => setState(() => _index = index),
+  body: _currentTabBody, // header, contenido y estado los pone la app
+  sideLogo: Image.asset('assets/brand/logo.png'), // se muestra a 36 px
+  sideProductName: 'Rewards',
+  sideGreetingImage: Image.asset('assets/brand/greeting.png'), // null oculta el saludo
+  sideGreetingText: 'Good things come back', // null oculta solo el texto
+  sideFooter: const ProfileCard(), // tarjeta de perfil de la app
+);
+```
+
+### Qué elige la biblioteca y qué elige la app
+
+- **Layout:** la biblioteca usa la barra inferior bajo 760 px de ancho, y el menú lateral desde 760 px. El menú se expande desde 1150 px. Se decide por el ancho disponible, no por la plataforma.
+- **Encabezado de marca:** aparece solo en el menú lateral (web). Con `expanded` muestra logo, "pigui" y el nombre del producto en mayúsculas, con el color `wordmarkColor` de la marca. Compacto, muestra solo el logo.
+- **Saludo:** solo aparece en el menú expandido. Pasar `sideGreetingImage: null` lo oculta; con `sideGreetingText: null` queda solo la imagen.
+- **Pantallas fuera de las pestañas** (como la ficha de una tienda): usa el mismo shell con `selectedIndex: null`. Con `showBottomBar: false` se oculta la barra inferior en móvil; en web el menú lateral se mantiene.
+- **Destinos bloqueados:** la app calcula `locked` (por ejemplo, invitado) y decide si al tocar abre un aviso de inicio de sesión. La biblioteca no navega.
+- **Contadores:** `badgeCount` lo calcula la app; 0 oculta la insignia y por encima de 99 se muestra "99+".
+
+### Logo y saludo por producto
+
+El logo y la imagen del saludo son assets de cada app. Cópialos a `assets/brand/` de la app y decláralos en su `pubspec.yaml`. La biblioteca no incluye logos de marca.
+
+En Business, el logo es un SVG. Para usarlo en la app añade `flutter_svg` a su `pubspec.yaml`, o usa una versión PNG del mismo logo.
+
+### Referencia
+
+El caso `Navigation > Main navigation` de Widgetbook muestra cada estado (con y sin saludo, con y sin texto, compacto y expandido) y compara las tres marcas. Los casos compilan y se prueban en cada cambio.
+
+### Pendiente antes de migrar
+
+Business debe validar en pantalla su `logoColor` y su `wordmarkColor` (ambos marcados como derivados en `lib/brands/`).
 
